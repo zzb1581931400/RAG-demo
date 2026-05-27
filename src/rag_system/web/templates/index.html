@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAG System</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>RAG System</h1>
+          <p id="status">正在检查知识库状态...</p>
+        </div>
+        <button id="ingestBtn" type="button">重建索引</button>
+      </section>
+
+      <section class="workspace">
+        <form id="askForm" class="ask-form">
+          <label for="question">问题</label>
+          <textarea id="question" name="question" rows="4" placeholder="例如：RAG 系统包含哪些步骤？"></textarea>
+          <div class="form-row">
+            <label for="topK">Top K</label>
+            <input id="topK" name="topK" type="number" min="1" max="20" value="5" />
+            <button type="submit">提问</button>
+          </div>
+        </form>
+
+        <section class="answer-panel">
+          <h2>回答</h2>
+          <div id="answer" class="answer empty">等待提问</div>
+          <h2>来源</h2>
+          <div id="sources" class="sources"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
